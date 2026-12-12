@@ -1,9 +1,13 @@
-//! The installed plugin in the host: off by default, then a simple product bought through the
-//! storefront's checkout and the (fake) Razorpay, on the host's migrated PostgreSQL database.
+//! The installed plugin in the host: off by default, so a host with no other payment package offers
+//! no method and places no order; then a simple product bought through the storefront's checkout
+//! and the (fake) Razorpay, on the host's migrated PostgreSQL database.
 
 #[path = "../../tests/razorpay/mock.rs"]
 #[allow(dead_code)]
 mod mock;
+#[path = "../../tests/razorpay/other_method.rs"]
+#[allow(dead_code)]
+mod other_method;
 #[path = "../../tests/razorpay/support.rs"]
 #[allow(dead_code)]
 mod support;
@@ -58,9 +62,12 @@ async fn the_installed_plugin_stays_out_of_checkout_until_enabled(app: Applicati
     let product = product(&app, "19.99").await?;
     let shopper = Shopper::new(&app);
 
+    // The core ships no payment method: with Razorpay off, checkout offers none, refuses
+    // Razorpay and a code no package registered (a method the core used to ship).
     let listed = shopper.prepare(&product, false).await?;
-    assert!(!listed.contains(&"razorpay".to_owned()), "{listed:?}");
+    assert!(listed.is_empty(), "{listed:?}");
     shopper.choose("razorpay").await.assert_status(403);
+    shopper.choose("cashondelivery").await.assert_status(403);
 
     // The plugin's settings are in the admin panel, once, whatever the core ships.
     let sections = rusty_register::support::core::config::get("core")
@@ -83,16 +90,10 @@ async fn the_installed_plugin_stays_out_of_checkout_until_enabled(app: Applicati
     .assert_ok()
     .assert_see_html("sales[payment_methods][razorpay][test_client_id]");
 
-    shopper.choose("cashondelivery").await.assert_ok();
-    let next = shopper.place_order().await?;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
+    shopper.assert_no_order_is_placed().await?;
+    assert_eq!(Order::query().count().await?, 0);
     assert!(razorpay.requests().is_empty());
-    let order = Order::query().first().await?.expect("the order is placed");
-    println!(
-        "EVIDENCE scenario=host-disabled order=#{} status={}",
-        order.increment_id,
-        order.status.unwrap_or_default()
-    );
+    println!("EVIDENCE scenario=host-disabled listed=[] orders=0");
 
     Ok(())
 }

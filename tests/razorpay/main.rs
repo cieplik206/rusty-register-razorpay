@@ -2,6 +2,7 @@
 //! Razorpay API (`mock`). Every scenario goes through the storefront's own checkout.
 
 mod mock;
+mod other_method;
 mod support;
 
 mod availability;

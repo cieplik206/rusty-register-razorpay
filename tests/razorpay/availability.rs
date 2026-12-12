@@ -1,13 +1,16 @@
 //! When checkout offers Razorpay: off by default, never without a key pair of the active mode,
 //! only for carts in rupees, and listed with the settings of the environment over the panel's.
+//! The core ships no payment method of its own: with Razorpay off and no other payment package,
+//! checkout offers nothing and places no order.
 
 use laravel::testing::prelude::*;
 use rusty_register::payment::gateways;
 
 use crate::mock::Razorpay;
+use crate::other_method;
 use crate::support::{
-    Shopper, disabled, enabled, live_with_a_test_key, panel, product, sell_in, sell_in_inr, with_panel_settings,
-    without_keys,
+    Shopper, disabled, disabled_beside_another_method, enabled, enabled_beside_another_method, live_with_a_test_key,
+    panel, product, sell_in, sell_in_inr, with_panel_settings, without_keys,
 };
 
 async fn listed(app: &Application) -> laravel::Result<(Shopper<'_>, Vec<String>)> {
@@ -18,20 +21,16 @@ async fn listed(app: &Application) -> laravel::Result<(Shopper<'_>, Vec<String>)
     Ok((shopper, listed))
 }
 
+/// Razorpay off and no other payment package: checkout lists no method, refuses Razorpay and a
+/// code no package registered (a method the core used to ship), and places no order.
 async fn offers_nothing(app: &Application) -> laravel::Result<()> {
     let razorpay = Razorpay::start();
     let (shopper, listed) = listed(app).await?;
 
-    assert!(!listed.contains(&"razorpay".to_owned()), "{listed:?}");
-    assert!(
-        listed.contains(&"cashondelivery".to_owned()),
-        "the core's methods stay: {listed:?}"
-    );
+    assert!(listed.is_empty(), "the core ships no method of its own: {listed:?}");
     shopper.choose("razorpay").await.assert_status(403);
-
-    shopper.choose("cashondelivery").await.assert_ok();
-    let next = shopper.place_order().await?;
-    assert!(next.contains("/checkout/onepage/success"), "{next}");
+    shopper.choose("cashondelivery").await.assert_status(403);
+    shopper.assert_no_order_is_placed().await?;
     assert!(razorpay.requests().is_empty(), "{:?}", razorpay.requests());
 
     Ok(())
@@ -84,12 +83,10 @@ async fn an_enabled_plugin_is_listed_and_can_be_chosen(app: Application) -> lara
     let shopper = Shopper::new(&app);
 
     let listed = shopper.prepare(&product, false).await?;
-    assert!(listed.contains(&"razorpay".to_owned()), "{listed:?}");
-    assert!(listed.contains(&"cashondelivery".to_owned()), "{listed:?}");
     assert_eq!(
-        listed.iter().filter(|code| *code == "razorpay").count(),
-        1,
-        "listed once: {listed:?}"
+        listed,
+        ["razorpay"],
+        "listed once, and alone without other payment packages"
     );
 
     let chosen = shopper.choose("razorpay").await;
@@ -155,6 +152,58 @@ async fn an_upgraded_shop_keeps_the_settings_it_saved_in_the_panel(app: Applicat
         .await
         .assert_redirect_contains("/checkout/onepage/success");
     crate::support::assert_settled(&order, &payment, &paid).await?;
+
+    Ok(())
+}
+
+#[laravel::test(app = disabled_beside_another_method)]
+async fn razorpay_switched_off_leaves_another_method_taking_orders(app: Application) -> laravel::Result<()> {
+    let razorpay = Razorpay::start();
+    sell_in_inr().await?;
+    let (shopper, listed) = listed(&app).await?;
+
+    assert_eq!(listed, [other_method::CODE]);
+    shopper.choose("razorpay").await.assert_status(403);
+
+    shopper.choose(other_method::CODE).await.assert_ok();
+    let next = shopper.place_order().await?;
+    assert!(next.contains("/checkout/onepage/success"), "{next}");
+
+    let order = rusty_register::models::sales::Order::query()
+        .first()
+        .await?
+        .expect("the other method placed the order");
+    let method = order.payment().first().await?.expect("the order's payment").method;
+    assert_eq!(method, other_method::CODE);
+    app.assert_database_count("razorpay_payments", 0).await;
+    assert!(razorpay.requests().is_empty(), "{:?}", razorpay.requests());
+
+    Ok(())
+}
+
+#[laravel::test(app = enabled_beside_another_method)]
+async fn razorpay_is_listed_once_beside_another_method(app: Application) -> laravel::Result<()> {
+    let razorpay = Razorpay::start();
+    sell_in_inr().await?;
+    let (shopper, listed) = listed(&app).await?;
+
+    // By their sort order: the other method's 1, then Razorpay's 2.
+    assert_eq!(listed, [other_method::CODE, "razorpay"]);
+
+    shopper.choose(other_method::CODE).await.assert_ok();
+    shopper.place_order().await?;
+    app.assert_database_count("razorpay_payments", 0).await;
+    assert!(
+        razorpay.requests().is_empty(),
+        "choosing another method never reaches Razorpay"
+    );
+
+    let shopper = Shopper::new(&app);
+    let product = product(&app, "499.00").await?;
+    shopper.checkout_with(&product, "razorpay").await?;
+    let page = shopper.place_order().await?;
+    assert!(page.contains("/razorpay/checkout/"), "{page}");
+    app.assert_database_count("razorpay_payments", 1).await;
 
     Ok(())
 }

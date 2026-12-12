@@ -13,7 +13,10 @@ use rusty_register_razorpay::admin::{self, SECTION_KEY};
 use serde_json::{Value, json};
 
 use crate::mock::{KEY_ID, KEY_SECRET, Razorpay, WEBHOOK_SECRET};
-use crate::support::{Shopper, built_in_present, enabled, panel, product, sell_in_inr, with_panel_settings};
+use crate::other_method;
+use crate::support::{
+    Shopper, enabled, enabled_beside_another_method, panel, product, sell_in_inr, with_panel_settings,
+};
 
 fn page() -> String {
     routes::url(
@@ -159,9 +162,11 @@ async fn the_form_shows_what_the_panel_saved_and_never_the_environment(app: Appl
     // Nothing saved: the plugin's own defaults, never the environment's keys and secrets.
     assert!(config::is_truthy(&values[format!("{SECTION_KEY}.sandbox")]), "{values}");
     assert_eq!(values[format!("{SECTION_KEY}.title")], "Razorpay");
-    if !built_in_present() {
-        assert!(values[format!("{SECTION_KEY}.test_client_id")].is_null(), "{values}");
-    }
+    assert!(values[format!("{SECTION_KEY}.test_client_id")].is_null(), "{values}");
+    assert!(
+        values[format!("{SECTION_KEY}.test_client_secret")].is_null(),
+        "{values}"
+    );
 
     for environment in [KEY_ID, KEY_SECRET, WEBHOOK_SECRET, "Plugin Test Shop"] {
         response.assert_dont_see(environment);
@@ -250,15 +255,7 @@ async fn saving_the_form_keeps_codes_channels_and_locales_and_checkout_follows_i
     let product = product(&app, "250.00").await?;
     let shopper = Shopper::new(&app);
     let listed = shopper.prepare(&product, false).await?;
-    assert!(listed.contains(&"razorpay".to_owned()), "{listed:?}");
-    if !built_in_present() {
-        // A core that still ships the built-in method lists it too from the same settings.
-        assert_eq!(
-            listed.iter().filter(|code| *code == "razorpay").count(),
-            1,
-            "{listed:?}"
-        );
-    }
+    assert_eq!(listed, ["razorpay"]);
 
     let (shopper, page, order, payment) = crate::support::order_with(&app, &product).await?;
     shopper
@@ -281,45 +278,62 @@ async fn saving_the_form_keeps_codes_channels_and_locales_and_checkout_follows_i
 }
 
 #[laravel::test(app = enabled)]
-async fn the_panels_status_switch_takes_razorpay_out_of_checkout(app: Application) -> laravel::Result<()> {
+async fn the_panel_never_switches_off_the_stores_last_payment_method(app: Application) -> laravel::Result<()> {
     let _razorpay = Razorpay::start();
     sell_in_inr().await?;
-    let session = admin_session().await?;
+    let product = product(&app, "499.00").await?;
+
+    // Razorpay is the only method a package registers: the core refuses the save that would leave
+    // checkout with none.
+    app.post(store())
+        .with_session(admin_session().await?)
+        .json(form(json!({ "active": "0" })))
+        .await
+        .assert_redirect()
+        .assert_session_has(
+            "error",
+            translator::trans("admin::app.configuration.index.enable-at-least-one-payment", &[]),
+        );
+    assert!(row("active").await?.is_none(), "nothing is saved");
+
+    let shopper = Shopper::new(&app);
+    assert_eq!(shopper.prepare(&product, false).await?, ["razorpay"]);
+
+    Ok(())
+}
+
+#[laravel::test(app = enabled_beside_another_method)]
+async fn the_panels_status_switch_takes_razorpay_out_of_checkout(app: Application) -> laravel::Result<()> {
+    let razorpay = Razorpay::start();
+    sell_in_inr().await?;
     let product = product(&app, "499.00").await?;
 
     let shopper = Shopper::new(&app);
-    assert!(shopper.prepare(&product, false).await?.contains(&"razorpay".to_owned()));
+    assert_eq!(
+        shopper.prepare(&product, false).await?,
+        [other_method::CODE, "razorpay"]
+    );
 
-    // As for every method, the panel refuses to switch off the only method a save names.
+    // Another method stays on, so the switch is saved.
     app.post(store())
-        .with_session(session.clone())
+        .with_session(admin_session().await?)
         .json(form(json!({ "active": "0" })))
-        .await
-        .assert_redirect();
-    assert!(row("active").await?.is_none(), "nothing is saved");
-
-    app.post(store())
-        .with_session(session)
-        .json(json!({
-            "channel": "default",
-            "locale": "en",
-            "sales": { "payment_methods": {
-                "razorpay": { "active": "0" },
-                "cashondelivery": { "active": "1", "title": "Cash on delivery", "sort": "1" },
-            } },
-        }))
         .await
         .assert_redirect()
         .assert_session_has(
             "success",
             translator::trans("admin::app.configuration.index.save-message", &[]),
         );
-    assert_eq!(row("active").await?.map(|row| row.value).as_deref(), Some("0"));
+    let active = row("active").await?.expect("the switch is saved");
+    assert_eq!(active.value, "0");
+    assert_eq!(active.channel_code.as_deref(), Some("default"));
+    assert_eq!(active.locale_code, None);
 
     let shopper = Shopper::new(&app);
-    let listed = shopper.prepare(&product, false).await?;
-    assert!(!listed.contains(&"razorpay".to_owned()), "{listed:?}");
+    assert_eq!(shopper.prepare(&product, false).await?, [other_method::CODE]);
     shopper.choose("razorpay").await.assert_status(403);
+    shopper.assert_no_order_is_placed().await?;
+    assert!(razorpay.requests().is_empty(), "{:?}", razorpay.requests());
 
     Ok(())
 }

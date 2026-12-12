@@ -20,6 +20,7 @@ use rusty_register_razorpay::models::{RazorpayEvent, RazorpayPayment};
 use serde_json::{Value, json};
 
 use crate::mock::{API_URL, KEY_ID, KEY_SECRET, Razorpay, WEBHOOK_SECRET};
+use crate::other_method::OtherMethodProvider;
 
 /// The settings of a storefront paying through the fake Razorpay, with `envs` over them.
 pub fn razorpay_envs(envs: &[(&str, &str)]) -> Vec<(String, String)> {
@@ -44,9 +45,18 @@ pub fn razorpay_envs(envs: &[(&str, &str)]) -> Vec<(String, String)> {
 }
 
 fn storefront(envs: &[(&str, &str)]) -> Application {
+    storefront_with(envs, false)
+}
+
+/// The storefront with the plugin, and with [`OtherMethodProvider`] when `other_method`: the core
+/// itself ships no payment method.
+fn storefront_with(envs: &[(&str, &str)], other_method: bool) -> Application {
     rusty_register::testing::configure()
         .with_providers(|providers| {
             providers.add(RazorpayServiceProvider);
+            if other_method {
+                providers.add(OtherMethodProvider);
+            }
         })
         .with_envs(razorpay_envs(envs))
         .create()
@@ -82,31 +92,22 @@ pub fn with_panel_settings() -> Application {
     ])
 }
 
+/// Enabled, beside another method the storefront takes.
+pub fn enabled_beside_another_method() -> Application {
+    storefront_with(&[], true)
+}
+
+/// Installed, not enabled, beside another method the storefront takes.
+pub fn disabled_beside_another_method() -> Application {
+    storefront_with(&[("RAZORPAY_ENABLED", "false")], true)
+}
+
 /// Enabled without a webhook secret.
 pub fn without_webhook() -> Application {
     storefront(&[("RAZORPAY_WEBHOOK_SECRET", "")])
 }
 
-/// Whether the pinned core still ships its own built-in Razorpay method, which shares the plugin's
-/// code and panel settings until the core drops it.
-pub fn built_in_present() -> bool {
-    core::config::get("payment_methods.razorpay").is_some()
-}
-
-/// Keep the core's built-in Razorpay method, where the pinned core still has one, out of checkout:
-/// its shipped default switch (`payment_methods.razorpay.active`, which only the built-in method
-/// reads) off. Nothing is saved in the panel, so the plugin's own switch is left alone.
-pub async fn retire_the_built_in_method() -> laravel::Result<()> {
-    if built_in_present() {
-        core::config::set("payment_methods.razorpay.active", json!(false));
-        core::refresh().await?;
-    }
-
-    Ok(())
-}
-
-/// The storefront ready to sell: a channel in rupees (or `currency`), and the core's own built-in
-/// Razorpay method, where the pinned core still has one, kept out of checkout.
+/// The storefront ready to sell: a channel in rupees (or `currency`).
 pub async fn sell_in(currency_code: &str) -> laravel::Result<()> {
     let currency = match Currency::query()
         .filter(Currency::code.eq(currency_code))
@@ -149,7 +150,9 @@ pub async fn sell_in(currency_code: &str) -> laravel::Result<()> {
         )
         .await?;
 
-    retire_the_built_in_method().await
+    core::refresh().await?;
+
+    Ok(())
 }
 
 pub async fn sell_in_inr() -> laravel::Result<()> {
@@ -350,6 +353,26 @@ impl<'a> Shopper<'a> {
         Ok(self
             .post_json(&routes::url("shop.checkout.onepage.orders.store", vec![])?, json!({}))
             .await)
+    }
+
+    /// Tries to place the order of a cart without an accepted method: checkout refuses, places
+    /// nothing, and opens no Razorpay payment.
+    pub async fn assert_no_order_is_placed(&self) -> laravel::Result<()> {
+        let before = Order::query().count().await?;
+
+        self.submit_order().await?.assert_status(500).assert_json_path(
+            "message",
+            rusty_register::support::translator::trans("shop::app.checkout.cart.specify-payment-method", &[]),
+        );
+
+        assert_eq!(Order::query().count().await?, before, "no order is placed");
+        assert_eq!(
+            RazorpayPayment::query().count().await?,
+            0,
+            "no Razorpay payment is opened"
+        );
+
+        Ok(())
     }
 
     /// Places the order; where checkout sends the shopper.

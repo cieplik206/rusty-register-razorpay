@@ -4,13 +4,12 @@
 
 use laravel::model::create;
 use laravel::testing::prelude::*;
-use rusty_register::models::sales::{Order, OrderComment, OrderTransaction};
+use rusty_register::models::sales::{OrderComment, OrderTransaction};
 use serde_json::json;
 
 use crate::mock::Razorpay;
 use crate::support::{
-    Shopper, assert_settled, assert_unpaid, enabled, events_of, order_with, product, reload, sell_in_inr,
-    transactions_of,
+    assert_settled, assert_unpaid, enabled, events_of, order_with, product, reload, sell_in_inr, transactions_of,
 };
 
 async fn last_outcome(payment: &rusty_register_razorpay::models::RazorpayPayment) -> laravel::Result<String> {
@@ -188,17 +187,11 @@ async fn a_payment_that_already_paid_an_order_pays_nothing_else(app: Application
     let payment = reload(&payment).await?;
     let paid = razorpay.pay(payment.razorpay_order_id.as_deref().unwrap());
 
-    // An order the built-in method paid before the plugin took over holds the payment id.
-    let earlier = Order::query().filter(Order::id.ne(order.id)).first().await?;
-    let earlier_order_id = match earlier {
-        Some(earlier) => earlier.id,
-        None => {
-            let shopper = Shopper::new(&app);
-            shopper.checkout_with(&product, "cashondelivery").await?;
-            shopper.place_order().await?;
-            Order::query().filter(Order::id.ne(order.id)).first().await?.unwrap().id
-        }
-    };
+    // Another order holds the payment id in its transactions, as the orders the built-in method
+    // paid before the plugin took over do: historical data, written as that method wrote it.
+    let (_, _, earlier, _) = order_with(&app, &product).await?;
+    assert_ne!(earlier.id, order.id);
+    let earlier_order_id = earlier.id;
     create!(OrderTransaction {
         transaction_id: paid.clone(),
         status: Some("captured".to_owned()),
