@@ -37,6 +37,17 @@ async fn offers_nothing(app: &Application) -> laravel::Result<()> {
 }
 
 #[laravel::test(app = disabled)]
+async fn reports_can_name_payments_without_a_stored_title(_app: Application) -> laravel::Result<()> {
+    let core = rusty_register::support::core::load().await?;
+    assert_eq!(
+        rusty_register::payment::display_title(&core, "razorpay", None),
+        "Razorpay"
+    );
+    assert!(!rusty_register::payment::is_offline("razorpay"));
+    Ok(())
+}
+
+#[laravel::test(app = disabled)]
 async fn an_installed_plugin_offers_nothing_until_enabled(app: Application) -> laravel::Result<()> {
     app.assert_database_count("razorpay_payments", 0).await;
     app.assert_database_count("razorpay_events", 0).await;

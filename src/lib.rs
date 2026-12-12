@@ -29,6 +29,7 @@ mod sales;
 use laravel::config::{Config, Env};
 use laravel::container::{Container, Registrar};
 use laravel::foundation::ServiceProvider;
+use rusty_register::support::core::config as core_config;
 
 pub use config::RazorpayConfig;
 pub use gateway::RazorpayGateway;
@@ -59,6 +60,18 @@ impl ServiceProvider for RazorpayServiceProvider {
     /// core registered it.
     async fn boot(&self, _app: &Container) -> laravel::Result<()> {
         admin::register();
+
+        let key = "payment_methods.razorpay.title";
+        if core_config::get(key).is_none() {
+            let config = RazorpayConfig::current();
+            let title = config
+                .title
+                .as_deref()
+                .map(str::trim)
+                .filter(|title| !title.is_empty())
+                .unwrap_or("Razorpay");
+            core_config::set(key, title.into());
+        }
 
         Ok(())
     }
