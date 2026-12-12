@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Платіж Razorpay було скасовано."
+            },
+            "something-went-wrong": "Щось пішло не так.",
+            "supported-currency-error": "Валюта :currency не підтримується. Підтримувані валюти: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "Ідентифікатор клієнта",
+            "client-secret": "Секретний ключ клієнта",
+            "description": "Опис",
+            "logo": "Логотип",
+            "logo-information": "Рекомендований розмір: 55 x 45 пікселів.",
+            "merchant-description": "Опис продавця",
+            "merchant-name": "Ім'я продавця",
+            "production-mode-info": "Тільки для виробничого режиму.",
+            "sandbox": "Пісочниця",
+            "section": "Razorpay",
+            "section-info": "Приймати платежі через Razorpay.",
+            "sort-order": "Порядок сортування",
+            "status": "Статус",
+            "test-client-id": "Ідентифікатор клієнта тестового режиму",
+            "test-client-secret": "Секретний ключ клієнта тестового режиму",
+            "test-mode-info": "Тільки для тестового режиму/пісочниці.",
+            "title": "Назва"
+        }
+    }
+}

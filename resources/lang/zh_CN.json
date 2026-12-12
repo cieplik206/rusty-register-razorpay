@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpay 付款已被取消。"
+            },
+            "something-went-wrong": "出现错误。",
+            "supported-currency-error": "货币 :currency 不受支持。支持的货币有: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "客户端 ID",
+            "client-secret": "客户端密钥",
+            "description": "描述",
+            "logo": "标志",
+            "logo-information": "建议尺寸：55 x 45 像素。",
+            "merchant-description": "商户描述",
+            "merchant-name": "商户名称",
+            "production-mode-info": "仅限生产模式。",
+            "sandbox": "沙盒",
+            "section": "Razorpay",
+            "section-info": "通过 Razorpay 接受付款。",
+            "sort-order": "排序",
+            "status": "状态",
+            "test-client-id": "测试模式客户端 ID",
+            "test-client-secret": "测试模式客户端密钥",
+            "test-mode-info": "仅限测试/沙盒模式。",
+            "title": "标题"
+        }
+    }
+}

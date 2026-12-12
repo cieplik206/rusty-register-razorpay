@@ -1,0 +1,150 @@
+{# The payment page of an order, after packages/Webkul/Razorpay/src/Resources/views/drop-in-ui.blade.php. #}<!DOCTYPE html>
+<html lang="{{ locale }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>{{ lang["app.drop-in-ui.title"] }}</title>
+        {% if state == "waiting" %}<meta http-equiv="refresh" content="5;url={{ check_url }}">{% endif %}
+        {% if state == "preparing" %}<meta http-equiv="refresh" content="2;url={{ check_url }}">{% endif %}
+        {% if state == "pay" %}<script src="{{ script }}"></script>{% endif %}
+
+        <style>
+            body {
+                margin: 0;
+                font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+                color: #18181b;
+                background: #fafafa;
+            }
+
+            .razorpay {
+                box-sizing: border-box;
+                max-width: 32rem;
+                margin: 4rem auto;
+                padding: 2rem;
+                border: 1px solid #e4e4e7;
+                border-radius: 0.75rem;
+                background: #fff;
+                text-align: center;
+            }
+
+            .razorpay h1 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 500; }
+            .razorpay .amount { font-size: 1.25rem; color: #52525b; }
+            .razorpay .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+
+            .razorpay .button {
+                display: inline-block;
+                padding: 0.75rem 2rem;
+                border: 1px solid #060c3b;
+                border-radius: 0.75rem;
+                background: #060c3b;
+                color: #fff;
+                font: inherit;
+                text-decoration: none;
+                cursor: pointer;
+            }
+
+            .razorpay .button.secondary { background: #fff; color: #060c3b; }
+
+            .razorpay .message {
+                margin: 1rem 0;
+                padding: 1rem;
+                border: 1px solid #f5c6cb;
+                border-radius: 4px;
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+
+            .loader {
+                width: 50px;
+                height: 50px;
+                margin: 1.5rem auto;
+                border: 5px solid #f3f3f3;
+                border-top: 5px solid #F37254;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+        </style>
+    </head>
+
+    <body>
+        <main class="razorpay" data-razorpay-state="{{ state }}">
+            <h1>{{ heading }}</h1>
+            <p class="amount" data-razorpay-amount>{{ lang["app.checkout.amount"] }}: {{ amount }}</p>
+
+            {% if message %}<p class="message" role="alert" data-razorpay-message>{{ message }}</p>{% endif %}
+
+            {% if state == "pay" %}
+                <div class="loader" id="razorpay-loader" hidden></div>
+
+                <div class="actions">
+                    <button type="button" class="button" id="razorpay-pay" data-razorpay-pay>{{ pay_label }}</button>
+                    <a class="button secondary" href="{{ cart_url }}">{{ lang["app.checkout.back-to-cart"] }}</a>
+                </div>
+
+                <form method="post" action="{{ return_url }}" id="razorpay-return" hidden>
+                    {{ csrf_field() }}
+                    <input type="hidden" name="razorpay_payment_id">
+                    <input type="hidden" name="razorpay_order_id">
+                    <input type="hidden" name="razorpay_signature">
+                </form>
+
+                <script>
+                    (function () {
+                        const options = {{ options|tojson }};
+                        const loader = document.getElementById('razorpay-loader');
+                        const form = document.getElementById('razorpay-return');
+
+                        options.modal = {
+                            ondismiss: function () {
+                                loader.hidden = false;
+                                window.location.href = {{ fail_url|tojson }};
+                            },
+                            escape: true,
+                            animation: true,
+                        };
+
+                        options.handler = function (response) {
+                            loader.hidden = false;
+                            form.elements.razorpay_payment_id.value = response.razorpay_payment_id;
+                            form.elements.razorpay_order_id.value = response.razorpay_order_id;
+                            form.elements.razorpay_signature.value = response.razorpay_signature;
+                            form.submit();
+                        };
+
+                        function open() {
+                            if (typeof Razorpay === 'undefined') {
+                                return;
+                            }
+
+                            new Razorpay(options).open();
+                        }
+
+                        document.getElementById('razorpay-pay').addEventListener('click', open);
+
+                        {% if auto_open %}window.addEventListener('load', open);{% endif %}
+                    })();
+                </script>
+            {% elif state == "waiting" %}
+                <div class="loader"></div>
+                <p data-razorpay-waiting>{{ lang["app.checkout.waiting"] }}</p>
+                <div class="actions">
+                    <a class="button" href="{{ check_url }}">{{ lang["app.checkout.check-again"] }}</a>
+                </div>
+            {% elif state == "preparing" %}
+                <div class="loader"></div>
+                <p data-razorpay-preparing>{{ lang["app.checkout.preparing"] }}</p>
+            {% else %}
+                <div class="actions">
+                    <a class="button" href="{{ check_url }}" data-razorpay-retry>{{ lang["app.checkout.retry"] }}</a>
+                    <a class="button secondary" href="{{ cart_url }}">{{ lang["app.checkout.back-to-cart"] }}</a>
+                </div>
+            {% endif %}
+        </main>
+    </body>
+</html>

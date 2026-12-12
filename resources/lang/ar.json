@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "رايزورباي"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "تم إلغاء دفعة Razorpay."
+            },
+            "something-went-wrong": "حدث خطأ ما.",
+            "supported-currency-error": "العملة :currency غير مدعومة. العملات المدعومة هي: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "معرف العميل",
+            "client-secret": "السر الخاص بالعميل",
+            "description": "الوصف",
+            "logo": "الشعار",
+            "logo-information": "الحجم المُوصى به: 55 x 45 بكسل.",
+            "merchant-description": "وصف التاجر",
+            "merchant-name": "اسم التاجر",
+            "production-mode-info": "لوضع الإنتاج فقط.",
+            "sandbox": "صندوق رملي",
+            "section": "رازورباي",
+            "section-info": "قبول المدفوعات عبر Razorpay.",
+            "sort-order": "ترتيب الفرز",
+            "status": "الحالة",
+            "test-client-id": "معرف العميل لوضع الاختبار",
+            "test-client-secret": "السر الخاص بالعميل لوضع الاختبار",
+            "test-mode-info": "لوضع الاختبار / الصندوق الرملي فقط.",
+            "title": "العنوان"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "রেজারপে"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpay পেমেন্ট বাতিল করা হয়েছে।"
+            },
+            "something-went-wrong": "কিছু ভুল হয়েছে।",
+            "supported-currency-error": "মুদ্রা :currency সমর্থিত নয়। সমর্থিত মুদ্রাসমূহ: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "ক্লায়েন্ট আইডি",
+            "client-secret": "ক্লায়েন্ট সিক্রেট",
+            "description": "বিবরণ",
+            "logo": "লোগো",
+            "logo-information": "প্রস্তাবিত আকার: 55 x 45 পিক্সেল।",
+            "merchant-description": "মার্চেন্টের বিবরণ",
+            "merchant-name": "মার্চেন্টের নাম",
+            "production-mode-info": "শুধুমাত্র উৎপাদন মোডের জন্য।",
+            "sandbox": "স্যান্ডবক্স",
+            "section": "রেজরপে",
+            "section-info": "Razorpay-এর মাধ্যমে পেমেন্ট গ্রহণ করুন।",
+            "sort-order": "সাজানোর ক্রম",
+            "status": "স্থিতি",
+            "test-client-id": "টেস্ট মোড ক্লায়েন্ট আইডি",
+            "test-client-secret": "টেস্ট মোড ক্লায়েন্ট সিক্রেট",
+            "test-mode-info": "শুধুমাত্র টেস্ট/স্যান্ডবক্স মোডের জন্য।",
+            "title": "শিরোনাম"
+        }
+    }
+}

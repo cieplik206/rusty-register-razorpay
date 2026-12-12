@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpay ödemesi iptal edildi."
+            },
+            "something-went-wrong": "Bir şeyler ters gitti.",
+            "supported-currency-error": "Para birimi :currency desteklenmiyor. Desteklenen para birimleri: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "Müşteri Kimliği",
+            "client-secret": "Müşteri Sırrı",
+            "description": "Açıklama",
+            "logo": "Logo",
+            "logo-information": "Önerilen boyut: 55 x 45 piksel.",
+            "merchant-description": "Satıcı Açıklaması",
+            "merchant-name": "Satıcı Adı",
+            "production-mode-info": "Yalnızca üretim modu için.",
+            "sandbox": "Kum Havuzu",
+            "section": "Razorpay",
+            "section-info": "Razorpay üzerinden ödeme kabul edin.",
+            "sort-order": "Sıralama Sırası",
+            "status": "Durum",
+            "test-client-id": "Test Modu Müşteri Kimliği",
+            "test-client-secret": "Test Modu Müşteri Sırrı",
+            "test-mode-info": "Yalnızca test/kum havuzu modu için.",
+            "title": "Başlık"
+        }
+    }
+}

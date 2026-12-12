@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "רייזורפיי"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "התשלום ב-Razorpay בוטל."
+            },
+            "something-went-wrong": "משהו השתבש.",
+            "supported-currency-error": "המטבע :currency אינו נתמך. מטבעות נתמכים: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "מזהה לקוח",
+            "client-secret": "סוד לקוח",
+            "description": "תיאור",
+            "logo": "לוגו",
+            "logo-information": "גודל מומלץ: 55 x 45 פיקסלים.",
+            "merchant-description": "תיאור הסוחר",
+            "merchant-name": "שם הסוחר",
+            "production-mode-info": "למצב ייצור בלבד.",
+            "sandbox": "סנדבוקס",
+            "section": "Razorpay",
+            "section-info": "קבל תשלומים באמצעות Razorpay.",
+            "sort-order": "סדר מיון",
+            "status": "סטטוס",
+            "test-client-id": "מזהה לקוח במצב בדיקה",
+            "test-client-secret": "סוד לקוח במצב בדיקה",
+            "test-mode-info": "למצב בדיקה/סנדבוקס בלבד.",
+            "title": "כותרת"
+        }
+    }
+}

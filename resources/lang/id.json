@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Pembayaran Razorpay telah dibatalkan."
+            },
+            "something-went-wrong": "Ada yang salah.",
+            "supported-currency-error": "Mata uang :currency tidak didukung. Mata uang yang didukung: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "ID Klien",
+            "client-secret": "Kunci Rahasia Klien",
+            "description": "Deskripsi",
+            "logo": "Logo",
+            "logo-information": "Ukuran yang disarankan: 55 x 45 piksel.",
+            "merchant-description": "Deskripsi Merchant",
+            "merchant-name": "Nama Merchant",
+            "production-mode-info": "Hanya untuk mode produksi.",
+            "sandbox": "Sandbox",
+            "section": "Razorpay",
+            "section-info": "Terima pembayaran melalui Razorpay.",
+            "sort-order": "Urutan Pengurutan",
+            "status": "Status",
+            "test-client-id": "ID Klien Mode Test",
+            "test-client-secret": "Kunci Rahasia Klien Mode Test",
+            "test-mode-info": "Hanya untuk mode test/sandbox.",
+            "title": "Judul"
+        }
+    }
+}

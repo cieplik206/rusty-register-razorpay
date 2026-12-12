@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "رازورپی"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "پرداخت Razorpay لغو شد."
+            },
+            "something-went-wrong": "مشکلی پیش آمد.",
+            "supported-currency-error": "ارز :currency پشتیبانی نمی‌شود. ارزهای پشتیبانی شده: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "شناسه مشتری",
+            "client-secret": "کلید مشتری",
+            "description": "توضیحات",
+            "logo": "لوگو",
+            "logo-information": "اندازهٔ پیشنهادی: 55 x 45 پیکسل.",
+            "merchant-description": "توضیحات فروشنده",
+            "merchant-name": "نام فروشنده",
+            "production-mode-info": "فقط برای حالت تولید.",
+            "sandbox": "محیط آزمایشی",
+            "section": "رازورپی",
+            "section-info": "پذیرش پرداخت از راه Razorpay.",
+            "sort-order": "ترتیب مرتب سازی",
+            "status": "وضعیت",
+            "test-client-id": "شناسه مشتری حالت تست",
+            "test-client-secret": "کلید مشتری حالت تست",
+            "test-mode-info": "فقط برای حالت تست / محیط آزمایشی.",
+            "title": "عنوان"
+        }
+    }
+}

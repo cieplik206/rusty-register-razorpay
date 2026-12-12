@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "El pagament de Razorpay ha estat cancel·lat."
+            },
+            "something-went-wrong": "Alguna cosa ha anat malament.",
+            "supported-currency-error": "La moneda :currency no és compatible. Monedes compatibles: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "ID de client",
+            "client-secret": "Clau secreta del client",
+            "description": "Descripció",
+            "logo": "Logotip",
+            "logo-information": "Mida recomanada: 55 x 45 píxels.",
+            "merchant-description": "Descripció del comerciant",
+            "merchant-name": "Nom del comerciant",
+            "production-mode-info": "Només per al mode de producció.",
+            "sandbox": "Entorn de proves",
+            "section": "Razorpay",
+            "section-info": "Accepta pagaments a través de Razorpay.",
+            "sort-order": "Ordre de classificació",
+            "status": "Estat",
+            "test-client-id": "ID de client en mode de prova",
+            "test-client-secret": "Clau secreta del client en mode de prova",
+            "test-mode-info": "Només per al mode de prova/entorn de proves.",
+            "title": "Títol"
+        }
+    }
+}

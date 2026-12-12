@@ -1,0 +1,58 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpay payment has been cancelled.",
+                "failed": "Razorpay did not take the payment. You can try again."
+            },
+            "something-went-wrong": "Something went wrong.",
+            "supported-currency-error": "The currency :currency is not supported. Supported Currencies: :supportedCurrencies.",
+            "not-confirmed": "We could not confirm your payment yet. If money was taken, the order is updated as soon as Razorpay confirms it."
+        },
+        "title": "Razorpay",
+        "description": "Pay with UPI, cards, netbanking or wallets through Razorpay.",
+        "order-description": "Order #:order",
+        "checkout": {
+            "heading": "Pay for order #:order",
+            "amount": "Amount due",
+            "pay": "Pay :amount",
+            "back-to-cart": "Back to the cart",
+            "continue-shopping": "Continue shopping",
+            "retry": "Try again",
+            "preparing": "Preparing your payment…",
+            "waiting-title": "Confirming your payment",
+            "waiting": "Razorpay is confirming your payment. This page checks again in a few seconds.",
+            "check-again": "Check again",
+            "unavailable": "Razorpay payments are unavailable right now. Please try again later.",
+            "not-payable": "This order can no longer be paid online."
+        },
+        "comment": {
+            "paid": "Paid with Razorpay (payment :payment).",
+            "second-payment": "A second Razorpay payment :payment was captured for this paid order. Refund it in the Razorpay Dashboard.",
+            "canceled-paid": "Razorpay payment :payment was captured for a canceled order. Refund it in the Razorpay Dashboard."
+        },
+        "admin": {
+            "client-id": "Client ID",
+            "client-secret": "Client Secret",
+            "description": "Description",
+            "logo": "Logo",
+            "logo-information": "Recommended size: 55 x 45 pixels.",
+            "merchant-description": "Merchant Description",
+            "merchant-name": "Merchant Name",
+            "production-mode-info": "For production mode only.",
+            "sandbox": "Sandbox",
+            "section": "Razorpay",
+            "section-info": "Accept payments through Razorpay.",
+            "sort-order": "Sort Order",
+            "status": "Status",
+            "status-info": "Checkout offers Razorpay only while it is also enabled in the shop's server configuration.",
+            "test-client-id": "Test Mode Client ID",
+            "test-client-secret": "Test Mode Client Secret",
+            "test-mode-info": "For test/sandbox mode only.",
+            "title": "Title"
+        }
+    }
+}

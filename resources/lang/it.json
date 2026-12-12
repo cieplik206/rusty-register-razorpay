@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Il pagamento Razorpay è stato annullato."
+            },
+            "something-went-wrong": "Qualcosa è andato storto.",
+            "supported-currency-error": "La valuta :currency non è supportata. Valute supportate: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "ID Cliente",
+            "client-secret": "Segreto del Cliente",
+            "description": "Descrizione",
+            "logo": "Logo",
+            "logo-information": "Dimensione consigliata: 55 x 45 pixel.",
+            "merchant-description": "Descrizione del commerciante",
+            "merchant-name": "Nome del commerciante",
+            "production-mode-info": "Solo per modalità di produzione.",
+            "sandbox": "Sandbox",
+            "section": "Razorpay",
+            "section-info": "Accetta pagamenti tramite Razorpay.",
+            "sort-order": "Ordine di Ordinamento",
+            "status": "Stato",
+            "test-client-id": "ID Cliente Modalità Test",
+            "test-client-secret": "Segreto del Cliente Modalità Test",
+            "test-mode-info": "Solo per modalità test/sandbox.",
+            "title": "Titolo"
+        }
+    }
+}

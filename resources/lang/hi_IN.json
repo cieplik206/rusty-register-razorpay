@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "रेज़रपे"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpay भुगतान रद्द कर दिया गया है।"
+            },
+            "something-went-wrong": "कुछ गलत हो गया।",
+            "supported-currency-error": "मुद्रा :currency समर्थित नहीं है। समर्थित मुद्राएँ: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "ग्राहक आईडी",
+            "client-secret": "ग्राहक गुप्त",
+            "description": "विवरण",
+            "logo": "लोगो",
+            "logo-information": "अनुशंसित आकार: 55 x 45 पिक्सेल।",
+            "merchant-description": "व्यापारी का विवरण",
+            "merchant-name": "व्यापारी का नाम",
+            "production-mode-info": "केवल उत्पादन मोड के लिए।",
+            "sandbox": "सैंडबॉक्स",
+            "section": "रेज़रपे",
+            "section-info": "Razorpay के माध्यम से भुगतान स्वीकार करें।",
+            "sort-order": "क्रमबद्ध क्रम",
+            "status": "स्थिति",
+            "test-client-id": "टेस्ट मोड ग्राहक आईडी",
+            "test-client-secret": "टेस्ट मोड ग्राहक गुप्त",
+            "test-mode-info": "केवल टेस्ट/सैंडबॉक्स मोड के लिए।",
+            "title": "शीर्षक"
+        }
+    }
+}

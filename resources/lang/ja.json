@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Razorpayの支払いがキャンセルされました。"
+            },
+            "something-went-wrong": "問題が発生しました。",
+            "supported-currency-error": "通貨 :currency はサポートされていません。サポートされている通貨: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "クライアントID",
+            "client-secret": "クライアントシークレット",
+            "description": "説明",
+            "logo": "ロゴ",
+            "logo-information": "推奨サイズ：55 x 45 ピクセル。",
+            "merchant-description": "マーチャントの説明",
+            "merchant-name": "マーチャント名",
+            "production-mode-info": "本番モードのみ。",
+            "sandbox": "サンドボックス",
+            "section": "Razorpay",
+            "section-info": "Razorpayで支払いを受け付けます。",
+            "sort-order": "並べ替え順",
+            "status": "ステータス",
+            "test-client-id": "テストモードクライアントID",
+            "test-client-secret": "テストモードクライアントシークレット",
+            "test-mode-info": "テスト/サンドボックスモードのみ。",
+            "title": "タイトル"
+        }
+    }
+}

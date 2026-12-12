@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Платёж Razorpay был отменён."
+            },
+            "something-went-wrong": "Что-то пошло не так.",
+            "supported-currency-error": "Валюта :currency не поддерживается. Поддерживаемые валюты: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "Идентификатор клиента",
+            "client-secret": "Секретный ключ клиента",
+            "description": "Описание",
+            "logo": "Логотип",
+            "logo-information": "Рекомендуемый размер: 55 x 45 пикселей.",
+            "merchant-description": "Описание продавца",
+            "merchant-name": "Имя продавца",
+            "production-mode-info": "Только для производственного режима.",
+            "sandbox": "Песочница",
+            "section": "Razorpay",
+            "section-info": "Принимать платежи через Razorpay.",
+            "sort-order": "Порядок сортировки",
+            "status": "Статус",
+            "test-client-id": "Идентификатор клиента тестового режима",
+            "test-client-secret": "Секретный ключ клиента тестового режима",
+            "test-mode-info": "Только для тестового режима/песочницы.",
+            "title": "Название"
+        }
+    }
+}

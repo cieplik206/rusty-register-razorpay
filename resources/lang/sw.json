@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Malipo ya Razorpay yameghairiwa."
+            },
+            "something-went-wrong": "Kumetokea hitilafu.",
+            "supported-currency-error": "Sarafu :currency haiwezi kukubaliwa. Sarafu zinazokubaliwa: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "Kitambulisho cha Mteja (Client ID)",
+            "client-secret": "Siri ya Mteja (Client Secret)",
+            "description": "Maelezo",
+            "logo": "Nembo",
+            "logo-information": "Azimio la picha linapaswa kuwa kama 55px X 45px",
+            "merchant-description": "Maelezo ya Mfanyabiashara",
+            "merchant-name": "Jina la Mfanyabiashara",
+            "production-mode-info": "Kwa hali ya uzalishaji tu.",
+            "sandbox": "Mazingira ya Majaribio",
+            "section": "Razorpay",
+            "section-info": "Razorpay ni jukwaa la teknolojia ya kifedha linalosaidia biashara kukubali, kuchakata, na kutuma malipo.",
+            "sort-order": "Mpangilio",
+            "status": "Hali",
+            "test-client-id": "Kitambulisho cha Mteja cha Hali ya Majaribio",
+            "test-client-secret": "Siri ya Mteja ya Hali ya Majaribio",
+            "test-mode-info": "Kwa hali ya majaribio/mazingira ya majaribio tu.",
+            "title": "Kichwa"
+        }
+    }
+}

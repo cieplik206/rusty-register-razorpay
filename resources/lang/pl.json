@@ -1,0 +1,58 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "Płatność Razorpay została anulowana.",
+                "failed": "Razorpay nie przyjął płatności. Możesz spróbować ponownie."
+            },
+            "something-went-wrong": "Coś poszło nie tak.",
+            "supported-currency-error": "Waluta :currency nie jest obsługiwana. Obsługiwane waluty: :supportedCurrencies.",
+            "not-confirmed": "Nie udało się jeszcze potwierdzić płatności. Jeśli pieniądze zostały pobrane, zamówienie zostanie zaktualizowane, gdy Razorpay je potwierdzi."
+        },
+        "title": "Razorpay",
+        "description": "Zapłać przez UPI, kartą, bankowością internetową lub portfelem w Razorpay.",
+        "order-description": "Zamówienie nr :order",
+        "checkout": {
+            "heading": "Płatność za zamówienie nr :order",
+            "amount": "Do zapłaty",
+            "pay": "Zapłać :amount",
+            "back-to-cart": "Wróć do koszyka",
+            "continue-shopping": "Kontynuuj zakupy",
+            "retry": "Spróbuj ponownie",
+            "preparing": "Przygotowujemy płatność…",
+            "waiting-title": "Potwierdzamy płatność",
+            "waiting": "Razorpay potwierdza płatność. Ta strona sprawdzi ją ponownie za kilka sekund.",
+            "check-again": "Sprawdź ponownie",
+            "unavailable": "Płatności Razorpay są teraz niedostępne. Spróbuj ponownie później.",
+            "not-payable": "Tego zamówienia nie można już opłacić online."
+        },
+        "comment": {
+            "paid": "Opłacone przez Razorpay (płatność :payment).",
+            "second-payment": "Dla opłaconego zamówienia pobrano drugą płatność Razorpay :payment. Zwróć ją w panelu Razorpay.",
+            "canceled-paid": "Pobrano płatność Razorpay :payment dla anulowanego zamówienia. Zwróć ją w panelu Razorpay."
+        },
+        "admin": {
+            "client-id": "ID klienta",
+            "client-secret": "Sekret klienta",
+            "description": "Opis",
+            "logo": "Logo",
+            "logo-information": "Zalecany rozmiar: 55 x 45 pikseli.",
+            "merchant-description": "Opis sprzedawcy",
+            "merchant-name": "Nazwa sprzedawcy",
+            "production-mode-info": "Tylko dla trybu produkcyjnego.",
+            "sandbox": "Piaskownica",
+            "section": "Razorpay",
+            "section-info": "Przyjmuj płatności przez Razorpay.",
+            "sort-order": "Kolejność sortowania",
+            "status": "Status",
+            "status-info": "Razorpay pojawia się w kasie tylko wtedy, gdy jest też włączony w konfiguracji serwera sklepu.",
+            "test-client-id": "ID klienta w trybie testowym",
+            "test-client-secret": "Sekret klienta w trybie testowym",
+            "test-mode-info": "Tylko dla trybu testowego/piaskownicy.",
+            "title": "Tytuł"
+        }
+    }
+}

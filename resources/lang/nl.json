@@ -1,0 +1,33 @@
+{
+    "app": {
+        "drop-in-ui": {
+            "title": "Razorpay"
+        },
+        "response": {
+            "payment": {
+                "cancelled": "De Razorpay-betaling is geannuleerd."
+            },
+            "something-went-wrong": "Er is iets misgegaan.",
+            "supported-currency-error": "Valuta :currency wordt niet ondersteund. Ondersteunde valuta's: :supportedCurrencies."
+        },
+        "admin": {
+            "client-id": "Client ID",
+            "client-secret": "Client Geheim",
+            "description": "Beschrijving",
+            "logo": "Logo",
+            "logo-information": "Aanbevolen formaat: 55 x 45 pixels.",
+            "merchant-description": "Handelaar Beschrijving",
+            "merchant-name": "Handelaar Naam",
+            "production-mode-info": "Alleen voor productiemodus.",
+            "sandbox": "Sandbox",
+            "section": "Razorpay",
+            "section-info": "Betalingen via Razorpay accepteren.",
+            "sort-order": "Sorteervolgorde",
+            "status": "Status",
+            "test-client-id": "Test Modus Client ID",
+            "test-client-secret": "Test Modus Client Geheim",
+            "test-mode-info": "Alleen voor test-/sandbox-modus.",
+            "title": "Titel"
+        }
+    }
+}
